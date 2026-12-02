@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d27">
+  <meta name="description" content="Panel local para consultar el riesgo de incendios y registrar novedades en Punilla.">
+  <title>Punilla Alerta | Incendios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Punilla Alerta, inicio">
+      <span class="brand-mark" aria-hidden="true">🔥</span>
+      <span class="brand-name">PUNILLA <strong>ALERTA</strong><small>PREVENCIÓN Y RESPUESTA</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">☰</button>
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="mapa.html">Mapa de riesgo</a>
+      <a href="#registros">Registros</a>
+      <a href="#prevencion">Prevención</a>
+    </nav>
+    <a class="header-action" href="#nuevo-registro"><span aria-hidden="true">＋</span> Cargar novedad</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> CENTRO DE INFORMACIÓN · VALLE DE PUNILLA</p>
+        <h1>Alerta Forestal</h1>
+        <p class="hero-copy">Información para actuar a tiempo.<br>Registrá novedades y consultá el riesgo en la zona.</p>
+        <a class="button button-primary" href="mapa.html">
+          Consultar riesgo de incendios actualizados <span aria-hidden="true">→</span>
+        </a>
+        <p class="hero-note">Mapa de riesgo meteorológico y focos registrados</p>
+      </div>
+      <div class="hero-badge" aria-label="Preparación y respuesta">
+        <span aria-hidden="true">🛡️</span>
+        <strong>Preparación<br>y respuesta</strong>
+      </div>
+      <a class="scroll-cue" href="#accesos" aria-label="Ver accesos rápidos">↓</a>
+    </section>
+
+    <section class="quick-section" id="accesos" aria-label="Accesos rápidos">
+      <a class="quick-card" href="mapa.html">
+        <span class="quick-icon" aria-hidden="true">⌖</span>
+        <span class="quick-title">Mapa de riesgo</span>
+        <span class="quick-copy">Consultá las condiciones<br>actualizadas de la zona.</span>
+        <span class="quick-link">Abrir mapa <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="quick-card" href="#registros">
+        <span class="quick-icon" aria-hidden="true">▤</span>
+        <span class="quick-title">Novedades</span>
+        <span class="quick-copy">Revisá los últimos registros<br>cargados por el equipo.</span>
+        <span class="quick-link">Ver registros <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="quick-card" href="#nuevo-registro">
+        <span class="quick-icon" aria-hidden="true">＋</span>
+        <span class="quick-title">Cargar registro</span>
+        <span class="quick-copy">Informá incendios, zonas<br>y localidades afectadas.</span>
+        <span class="quick-link">Cargar novedad <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="quick-card" href="#prevencion">
+        <span class="quick-icon" aria-hidden="true">♡</span>
+        <span class="quick-title">Prevención</span>
+        <span class="quick-copy">Tené a mano recomendaciones<br>y contactos de emergencia.</span>
+        <span class="quick-link">Ver información <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
+
+    <section class="content-section" id="registros">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">SEGUIMIENTO EN LA ZONA</p>
+          <h2>Últimas novedades</h2>
+          <p class="section-intro">Registros cargados desde este dispositivo.</p>
+        </div>
+        <a class="text-link" href="#nuevo-registro">＋ Cargar novedad</a>
+      </div>
+      <div class="records-panel">
+        <div class="records-header">
+          <span>Registro</span><span>Localidad / zona</span><span>Estado</span><span>Fecha</span>
+        </div>
+        <div id="records-list" class="records-list" aria-live="polite">
+          <div class="empty-state">
+            <span aria-hidden="true">▤</span>
+            <strong>Todavía no hay novedades cargadas</strong>
+            <span>Usá el formulario para registrar un incendio, zona o localidad.</span>
+          </div>
+        </div>
+      </div>
+      <p class="local-storage-note">Los registros se guardan en este navegador y no se comparten con otros dispositivos.</p>
+    </section>
+
+    <section class="report-section" id="nuevo-registro">
+      <div class="report-copy">
+        <p class="eyebrow">INFORMACIÓN PARA EL EQUIPO</p>
+        <h2>Cargar una novedad</h2>
+        <p>Registrá los datos disponibles para facilitar el seguimiento operativo. Completá la localidad y la zona para ubicar la novedad.</p>
+        <div class="report-callout"><span aria-hidden="true">ⓘ</span> Esta herramienta guarda los registros únicamente en este dispositivo. Para coordinar una emergencia, usá los canales oficiales de tu cuartel.</div>
+      </div>
+      <form class="report-form" id="report-form">
+        <label for="record-type">Tipo de registro</label>
+        <select id="record-type" name="type" required>
+          <option value="Incendio">Incendio</option>
+          <option value="Zona">Zona de riesgo</option>
+          <option value="Localidad">Localidad</option>
+        </select>
+
+        <div class="form-row">
+          <div>
+            <label for="locality">Localidad</label>
+            <input id="locality" name="locality" type="text" placeholder="Ej.: La Falda" maxlength="80" required>
+          </div>
+          <div>
+            <label for="zone">Zona o referencia</label>
+            <input id="zone" name="zone" type="text" placeholder="Ej.: barrio / paraje" maxlength="100" required>
+          </div>
+        </div>
+
+        <label for="record-status">Estado</label>
+        <select id="record-status" name="status" required>
+          <option value="Activo">Activo</option>
+          <option value="En seguimiento">En seguimiento</option>
+          <option value="Controlado">Controlado</option>
+          <option value="Finalizado">Finalizado</option>
+        </select>
+
+        <label for="details">Descripción <span>(opcional)</span></label>
+        <textarea id="details" name="details" rows="3" placeholder="Agregá datos útiles para el seguimiento..." maxlength="500"></textarea>
+        <button class="button button-submit" type="submit">Guardar registro <span aria-hidden="true">→</span></button>
+        <p class="form-message" id="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="prevention-section" id="prevencion">
+      <div>
+        <p class="eyebrow eyebrow-dark">CUIDARNOS ES TAREA DE TODOS</p>
+        <h2>Ante una emergencia</h2>
+      </div>
+      <div class="prevention-tip"><span>01</span><p>Avisá al cuartel o a los servicios de emergencia por los canales oficiales.</p></div>
+      <div class="prevention-tip"><span>02</span><p>No te acerques al fuego ni ingreses en caminos con humo o visibilidad reducida.</p></div>
+      <div class="prevention-tip"><span>03</span><p>Seguí las indicaciones de bomberos, Defensa Civil y autoridades locales.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="#inicio"><span class="brand-mark" aria-hidden="true">🔥</span><span class="brand-name">PUNILLA <strong>ALERTA</strong><small>PREVENCIÓN Y RESPUESTA</small></span></a>
+    <span>Herramienta informativa para la zona de Punilla.</span>
+    <a href="mapa.html">Consultar mapa de riesgo →</a>
+  </footer>
+</body>
+</html>
