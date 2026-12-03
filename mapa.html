@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Ãndice de Incendios - Punilla</title>
+    <title>Índice de Incendios - Punilla</title>
 
     <!-- Leaflet -->
     <link
@@ -89,6 +89,59 @@
             line-height: 1.4;
         }
 
+        #leyenda-riesgo {
+            position: absolute;
+            z-index: 1000;
+            left: 15px;
+            bottom: 25px;
+            width: 190px;
+            padding: 12px 14px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.25);
+            font-size: 13px;
+        }
+
+        #leyenda-riesgo strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        #leyenda-riesgo ul {
+            display: grid;
+            gap: 5px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        #leyenda-riesgo li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .muestra-color {
+            width: 15px;
+            height: 15px;
+            flex: none;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            border-radius: 3px;
+        }
+
+        .riesgo-bajo { background: #0db000; }
+        .riesgo-moderado { background: #038ff6; }
+        .riesgo-alto { background: #ffff00; }
+        .riesgo-muy-alto { background: #ffaa00; }
+        .riesgo-extremo { background: #ff0000; }
+
+        .nota-riesgo {
+            margin: 9px 0 0;
+            color: #555;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
         .cargando {
             color: #777;
         }
@@ -105,15 +158,15 @@
 
 <div id="info">
 
-    <h2>Ãndice de Incendios</h2>
+    <h2>Índice de Incendios</h2>
 
     <div id="capa">
-        Cargando informaciÃ³n...
+        Cargando información...
     </div>
 
     <div id="datos">
         <p class="cargando">
-            HacÃ© clic sobre el mapa para consultar un punto.
+            Hacé clic sobre el mapa para consultar un punto.
         </p>
     </div>
 
@@ -123,10 +176,22 @@
 
     <div class="leyenda">
         <strong>FWI</strong> = Fire Weather Index.
-        Representa las condiciones meteorolÃ³gicas de peligro de incendio
-        durante el perÃ­odo mÃ¡s crÃ­tico de la tarde.
+        Representa las condiciones meteorológicas de peligro de incendio
+        durante el período más crítico de la tarde.
     </div>
 
+</div>
+
+<div id="leyenda-riesgo" aria-label="Niveles de riesgo del FWI">
+    <strong>Niveles de riesgo FWI</strong>
+    <ul>
+        <li><span class="muestra-color riesgo-bajo" aria-hidden="true"></span>Bajo</li>
+        <li><span class="muestra-color riesgo-moderado" aria-hidden="true"></span>Moderado</li>
+        <li><span class="muestra-color riesgo-alto" aria-hidden="true"></span>Alto</li>
+        <li><span class="muestra-color riesgo-muy-alto" aria-hidden="true"></span>Muy alto</li>
+        <li><span class="muestra-color riesgo-extremo" aria-hidden="true"></span>Extremo</li>
+    </ul>
+    <p class="nota-riesgo">Indica el peligro potencial del fuego, no la probabilidad de que se inicie.</p>
 </div>
 
 <!-- Leaflet -->
@@ -135,7 +200,7 @@
 <script>
 
     // ============================================================
-    // CONFIGURACIÃ“N
+    // CONFIGURACIÓN
     // ============================================================
 
     const CONFIG_URL =
@@ -155,8 +220,8 @@
     // ============================================================
 
     const map = L.map("map").setView(
-        [-31.25, -64.50],
-        10
+        [-32.119801, -62.226563],
+        6
     );
 
     // Mapa base de OpenStreetMap
@@ -168,7 +233,7 @@
         }
     ).addTo(map);
 
-    // LÃ­mites aproximados de Punilla
+    // Límites aproximados de Punilla
     const punillaBounds = L.latLngBounds(
         [-31.75, -64.95],
         [-30.55, -64.00]
@@ -184,12 +249,12 @@
 
     let currentStyle = FWI_STYLE;
 
-    let currentTitle = "FWI - PredicciÃ³n maÃ±ana";
+    let currentTitle = "FWI - Predicción mañana";
 
     let currentWmsUrl = DEFAULT_WMS;
 
     // ============================================================
-    // BUSCAR RECURSIVAMENTE LA CAPA EN LA CONFIGURACIÃ“N
+    // BUSCAR RECURSIVAMENTE LA CAPA EN LA CONFIGURACIÓN
     // ============================================================
 
     function buscarCapaFWI(objeto) {
@@ -237,7 +302,7 @@
     }
 
     // ============================================================
-    // OBTENER CONFIGURACIÃ“N OFICIAL
+    // OBTENER CONFIGURACIÓN OFICIAL
     // ============================================================
 
     async function cargarConfiguracion() {
@@ -245,7 +310,7 @@
         try {
 
             actualizarEstado(
-                "Consultando configuraciÃ³n de Mapas CÃ³rdoba..."
+                "Consultando configuración de Mapas Córdoba..."
             );
 
             const respuesta =
@@ -255,7 +320,7 @@
 
             if (!respuesta.ok) {
                 throw new Error(
-                    "No se pudo obtener la configuraciÃ³n."
+                    "No se pudo obtener la configuración."
                 );
             }
 
@@ -268,17 +333,17 @@
             if (!capa) {
 
                 console.warn(
-                    "No se encontrÃ³ FWI_Geotiff. Se utilizarÃ¡n los valores conocidos."
+                    "No se encontró FWI_Geotiff. Se utilizarán los valores conocidos."
                 );
 
                 actualizarEstado(
-                    "No se encontrÃ³ la capa en la configuraciÃ³n. Usando configuraciÃ³n conocida."
+                    "No se encontró la capa en la configuración. Usando configuración conocida."
                 );
 
                 actualizarCapa(
                     FWI_LAYER_NAME,
                     FWI_STYLE,
-                    "FWI - PredicciÃ³n maÃ±ana",
+                    "FWI - Predicción mañana",
                     DEFAULT_WMS
                 );
 
@@ -306,12 +371,12 @@
                 FWI_STYLE;
 
             // ----------------------------------------------------
-            // TÃTULO
+            // TÍTULO
             // ----------------------------------------------------
 
             const titulo =
                 capa.title ||
-                "FWI - PredicciÃ³n maÃ±ana";
+                "FWI - Predicción mañana";
 
             // ----------------------------------------------------
             // WMS
@@ -330,19 +395,19 @@
             );
 
             actualizarEstado(
-                "ConfiguraciÃ³n actualizada: " +
+                "Configuración actualizada: " +
                 new Date().toLocaleTimeString()
             );
 
         } catch (error) {
 
             console.error(
-                "Error cargando configuraciÃ³n:",
+                "Error cargando configuración:",
                 error
             );
 
             actualizarEstado(
-                "No se pudo actualizar la configuraciÃ³n. Se mantiene la Ãºltima capa conocida."
+                "No se pudo actualizar la configuración. Se mantiene la última capa conocida."
             );
 
             // Fallback
@@ -351,7 +416,7 @@
                 actualizarCapa(
                     FWI_LAYER_NAME,
                     FWI_STYLE,
-                    "FWI - PredicciÃ³n maÃ±ana",
+                    "FWI - Predicción mañana",
                     DEFAULT_WMS
                 );
             }
@@ -399,7 +464,7 @@
                         version: "1.1.1",
 
                         attribution:
-                            "IDECOR / Gobierno de CÃ³rdoba"
+                            "IDECOR / Gobierno de Córdoba"
                     }
                 );
 
@@ -437,7 +502,7 @@
         );
 
         console.log(
-            "TÃ­tulo:",
+            "Título:",
             currentTitle
         );
 
@@ -474,14 +539,14 @@
             '<p class="cargando">Consultando FWI...</p>';
 
         // --------------------------------------------------------
-        // TamaÃ±o del mapa
+        // Tamaño del mapa
         // --------------------------------------------------------
 
         const size =
             map.getSize();
 
         // --------------------------------------------------------
-        // ExtensiÃ³n visible
+        // Extensión visible
         // --------------------------------------------------------
 
         const bounds =
@@ -508,7 +573,7 @@
             ].join(",");
 
         // --------------------------------------------------------
-        // PosiciÃ³n del clic
+        // Posición del clic
         // --------------------------------------------------------
 
         const pixel =
@@ -523,7 +588,7 @@
             Math.floor(pixel.y);
 
         // --------------------------------------------------------
-        // ParÃ¡metros EXACTOS del visor de Mapas CÃ³rdoba
+        // Parámetros EXACTOS del visor de Mapas Córdoba
         // --------------------------------------------------------
 
         const params = new URLSearchParams({
@@ -702,7 +767,7 @@
                 [
                     "Band5",
                     "band5",
-                    "Temperatura (CÂ°)",
+                    "Temperatura (°C)",
                     "Temperatura"
                 ]
             );
@@ -715,7 +780,7 @@
 
         html += `
             <div>
-                <strong>UbicaciÃ³n</strong><br>
+                <strong>Ubicación</strong><br>
                 ${latlng.lat.toFixed(5)},
                 ${latlng.lng.toFixed(5)}
             </div>
@@ -728,7 +793,7 @@
         `;
 
         html += crearDato(
-            "PrecipitaciÃ³n acumulada",
+            "Precipitación acumulada",
             precipitacion,
             "mm"
         );
@@ -748,11 +813,11 @@
         html += crearDato(
             "Temperatura",
             temperatura,
-            "Â°C"
+            "°C"
         );
 
         // Si el servidor devuelve otros campos,
-        // tambiÃ©n los mostramos.
+        // también los mostramos.
         const conocidas = [
             "Band1",
             "band1",
@@ -860,7 +925,7 @@
     }
 
     // ============================================================
-    // FORMATEAR NÃšMEROS
+    // FORMATEAR NÚMEROS
     // ============================================================
 
     function formatear(valor) {
@@ -916,15 +981,15 @@
     }
 
     // ============================================================
-    // INICIALIZACIÃ“N
+    // INICIALIZACIÓN
     // ============================================================
 
     cargarConfiguracion();
 
     // ============================================================
-    // ACTUALIZACIÃ“N AUTOMÃTICA
+    // ACTUALIZACIÓN AUTOMÁTICA
     //
-    // Cada 15 minutos comprueba si Mapas CÃ³rdoba cambiÃ³
+    // Cada 15 minutos comprueba si Mapas Córdoba cambió
     // la capa vigente.
     // ============================================================
 
